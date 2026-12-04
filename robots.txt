@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /corporativo/
+Disallow: /api/
+
+Sitemap: https://aereobol.json-corp.com/sitemap.xml
