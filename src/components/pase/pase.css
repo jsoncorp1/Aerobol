@@ -6,9 +6,10 @@
 .pase-ruta .lbl, .pase-datos .lbl { color: var(--tinta-suave); font-size: .78rem; font-weight: 600; letter-spacing: .03em; }
 .pase-ruta strong { display: block; font-size: 1.35rem; font-stretch: 118%; line-height: 1.15; }
 .pase-ruta .der { text-align: right; }
-.pase-datos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; padding-top: 18px; border-top: 2px dashed var(--linea-claro); }
-.pase-datos strong { display: block; font-variant-numeric: tabular-nums; }
+.pase-datos { display: grid; grid-template-columns: 1fr; gap: 12px; padding-top: 18px; border-top: 2px dashed var(--linea-claro); }
+.pase-datos strong { display: block; font-variant-numeric: tabular-nums; font-size: 1.15rem; }
 .pase-body > p { color: var(--tinta-suave); }
-@media (max-width: 480px) { .pase-datos { grid-template-columns: 1fr 1fr; } }
+.pase-asesores { display: grid; gap: 10px; }
+.pase-asesores .btn { width: 100%; }
 
 .pase-top > span:last-child { max-width: 62%; font-size: .68rem; overflow-wrap: anywhere; text-align: right; }

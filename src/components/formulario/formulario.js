@@ -28,9 +28,6 @@
     nombre: () => $("#f-nombre").value.trim().split(/\s+/).filter(w => /^[\p{L}'.-]{2,}$/u.test(w)).length >= 2 ? "" : "Escribe tu nombre y apellido.",
     tel: () => telValido($("#f-pais").value, $("#f-tel").value) ? "" : "Revisa tu número de WhatsApp, parece incompleto.",
     ciudad: () => $("#f-ciudad").value ? "" : "Elige tu ciudad.",
-    inicio: () => valRadio("inicio") ? "" : "Elige cuándo te gustaría empezar.",
-    bachiller: () => valRadio("bachiller") ? "" : "Cuéntanos si ya saliste bachiller.",
-    horario: () => valRadio("horario") ? "" : "Elige en qué horario te llamamos.",
     privacidad: () => $("#f-privacidad").checked ? "" : "Debes aceptar la política de privacidad para continuar."
   };
   const CAMPO_DE = { "f-nombre": "nombre", "f-tel": "tel", "f-pais": "tel", "f-ciudad": "ciudad", "f-privacidad": "privacidad" };
@@ -53,10 +50,6 @@
       nombre: $("#f-nombre").value.trim(),
       whatsapp: pais + " " + $("#f-tel").value.replace(/\D/g, ""),
       ciudad: $("#f-ciudad").value,
-      inicio: valRadio("inicio"),
-      bachiller: valRadio("bachiller"),
-      grado_academico: $("#f-grado").value,
-      horario_contacto: valRadio("horario"),
       privacidad_version: CONFIG.privacidadVersion,
       promo: codigoPromo,
       origen: origen,
@@ -67,10 +60,7 @@
   }
 
   function textoWhatsapp(d) {
-    return "Hola Aerobol, quiero preinscribirme.\n" +
-      "Nombre: " + d.nombre + "\nWhatsApp: " + d.whatsapp + "\nCiudad: " + d.ciudad +
-      "\nInicio: " + d.inicio +
-      "\nBachiller: " + d.bachiller + (d.grado_academico ? "\nGrado académico: " + d.grado_academico : "") + "\nMejor horario: " + d.horario_contacto;
+    return CONFIG.mensajeWhatsapp;
   }
 
   form.addEventListener("submit", async e => {

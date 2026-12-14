@@ -16,5 +16,8 @@
 .barra-movil.visible { transform: translateY(0); }
 @media (max-width: 760px) {
   .barra-movil { display: flex; }
-  .wa-float { display: none; }
+  /* En móvil el botón flotante de WhatsApp sigue visible. Cuando aparece la
+     barra inferior (que ya trae su propio WhatsApp) se oculta para no duplicarlo. */
+  .wa-float { display: grid; }
+  body:has(.barra-movil.visible) .wa-float { display: none; }
 }

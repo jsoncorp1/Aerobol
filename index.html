@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0D1B2E">
 <title>Aerobol Academy</title>
-<link rel="icon" type="image/png" sizes="256x256" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Solicita información sobre los programas y requisitos de Aerobol Academy para la gestión 2027. Pilotos, tripulantes de cabina, despachadores y técnicos aeronáuticos.">
 <link rel="canonical" href="https://aereobol.json-corp.com/">
@@ -43,8 +43,8 @@
   "areaServed": "BO"
 }
 </script>
-<link rel="preload" as="image" href="assets/hero-web-nitido-fondo-0c2f3a42.webp" media="(min-width:701px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/hero-referencia-movil-fondo-b79e5317.webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero-web-nitido-fondo-0c2f3a42.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero-referencia-movil-fondo-b79e5317.webp" media="(max-width:700px)" fetchpriority="high">
 <style>
 /* Concepto "Despegue": la página es un vuelo. Cielo al amanecer (portada) → tablero de salidas (carreras) → pista nocturna (formulario) → pase de abordar (confirmación). Una sola familia, Archivo, jugando con su ancho: expandida para titulares, como la rotulación de un fuselaje. */
 :root {
@@ -170,7 +170,7 @@ html.cargando { overflow: hidden; }
       position: absolute;
       inset: 0;
       z-index: 0;
-      background: url('assets/hero-aeropuerto-horizontal-sin-nubes-opt-eed890d6.webp') center 51% / cover no-repeat;
+      background: url('/assets/hero-aeropuerto-horizontal-sin-nubes-opt-eed890d6.webp') center 51% / cover no-repeat;
     }
 
     /* Capa 2: nubes independientes, suavizadas para integrarse con el cielo. */
@@ -259,15 +259,25 @@ html.cargando { overflow: hidden; }
     }
 
     .hero .btn-claro {
-      color: white;
+      color: #fff;
       text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, .65);
-      background: rgba(13, 28, 48, .65);
+      border: 0;
+      background: linear-gradient(135deg, var(--verde-claro), var(--verde));
       border-radius: 99px;
-      padding: 13px 19px;
+      padding: 13px 22px;
       font-size: 14px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+      font-weight: 800;
+      box-shadow: 0 8px 22px -6px rgba(15, 138, 102, .8);
+      animation: btn-claro-latido 2.4s ease-in-out infinite;
+    }
+
+    @keyframes btn-claro-latido {
+      0%, 100% { box-shadow: 0 8px 22px -6px rgba(15, 138, 102, .8), 0 0 0 0 rgba(63, 211, 164, .5); }
+      50%      { box-shadow: 0 8px 22px -6px rgba(15, 138, 102, .9), 0 0 0 10px rgba(63, 211, 164, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero .btn-claro { animation: none; }
     }
 
     .hero .btn-claro span { margin-left: 8px; }
@@ -301,7 +311,7 @@ html.cargando { overflow: hidden; }
     /* Cambios de composición para teléfonos. */
     @media (max-width: 700px) {
       .hero-background {
-        background-image: url('assets/hero-aeropuerto-vertical-sin-nubes-opt-70428204.webp');
+        background-image: url('/assets/hero-aeropuerto-vertical-sin-nubes-opt-70428204.webp');
         background-position: center center;
       }
 
@@ -362,7 +372,7 @@ html.cargando { overflow: hidden; }
 .hero .nav { flex-wrap: nowrap; width:100%; }
 .hero .logo-oficial { object-fit:contain; }
 .hero .btn-claro { display:inline-flex; align-items:center; min-height:44px; }
-.hero .btn-claro:hover { background:#fff; color:#0d1c30; }
+.hero .btn-claro:hover { background:var(--verde); color:#fff; transform: translateY(-2px); }
 .hero .btn-claro:focus-visible, .hero .marca:focus-visible, .hero .deslice:focus-visible { outline:3px solid #fff; outline-offset:4px; }
 /* El indicador comparte el centro del bloque de texto. */
 .hero-copy { padding-bottom: 70px; }
@@ -403,7 +413,7 @@ html.cargando { overflow: hidden; }
 /* Referencia aprobada: tres capas alineadas sobre el mismo lienzo vertical. */
 @media(max-width:700px) {
  .hero { background:#7397d4; }
- .hero-background { background: #7397d4 url("assets/hero-referencia-movil-fondo-b79e5317.webp") center bottom / cover no-repeat; }
+ .hero-background { background: #7397d4 url("/assets/hero-referencia-movil-fondo-b79e5317.webp") center bottom / cover no-repeat; }
  .hero-clouds { display:none; }
  .hero-plane, .hero-students { width:100%; height:100%; max-width:none; left:0; right:auto; top:0; bottom:auto; }
  .hero-students { object-fit:cover; object-position:left bottom; }
@@ -416,7 +426,7 @@ html.cargando { overflow: hidden; }
 /* Cielo animado sobre el aeropuerto fijo: la máscara excluye la terminal. */
 .hero-clouds { opacity:.8; mask-image:linear-gradient(180deg,#000 0%,#000 43%,transparent 61%); animation:none; }
 @media(min-width:701px) {
- .hero-background { background-image:url("assets/hero-web-nitido-fondo-0c2f3a42.webp"); }
+ .hero-background { background-image:url("/assets/hero-web-nitido-fondo-0c2f3a42.webp"); }
  .hero-students { left:0; }
 }
 @media(max-width:700px) {
@@ -431,7 +441,7 @@ html.cargando { overflow: hidden; }
 
 /* Mismo aeropuerto y avión que en móvil; estudiantes ampliados solo hacia la baranda. */
 @media(min-width:701px) {
- .hero-background { background-image:url("assets/hero-referencia-movil-fondo-b79e5317.webp"); background-position:center 50%; }
+ .hero-background { background-image:url("/assets/hero-referencia-movil-fondo-b79e5317.webp"); background-position:center 50%; }
  .hero-plane { width:75%; height:80%; left:20%; right:auto; top:0; bottom:auto; object-fit:cover; object-position:center 34%; animation:vuelo-misma-escena 12s ease-in-out infinite alternate; }
  .hero-students { width:auto; height:100%; left:0; bottom:-10%; }
 }
@@ -440,7 +450,7 @@ html.cargando { overflow: hidden; }
 
 /* Evita ampliar el lienzo vertical y sus detalles pequeños en escritorio. */
 @media(min-width:701px) {
- .hero-background { background-image:url("assets/hero-web-nitido-fondo-0c2f3a42.webp"); background-position:center; }
+ .hero-background { background-image:url("/assets/hero-web-nitido-fondo-0c2f3a42.webp"); background-position:center; }
  .hero-plane { width:min(36vw,560px); height:auto; left:auto; right:8%; top:12%; object-fit:contain; animation:flight 12s ease-in-out infinite alternate; }
 }
 @media(max-width:700px) { .hero-clouds { mask-image:linear-gradient(180deg,#000 0%,#000 30%,transparent 46%); } }
@@ -456,7 +466,7 @@ html.cargando { overflow: hidden; }
 @media(prefers-reduced-motion:reduce) { .hero-clouds-track { animation:none; transform:translate3d(0,0,0); } }
 
 
-.academia-video { padding: clamp(40px,6vw,96px) 0; color: white; background: linear-gradient(90deg,#071120a8,#07112038),url("assets/aula-referencia.webp") center / cover; }
+.academia-video { padding: clamp(40px,6vw,96px) 0; color: white; background: linear-gradient(90deg,#071120a8,#07112038),url("/assets/aula-referencia.webp") center / cover; }
 .academia-video-layout { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: center; gap: clamp(24px,4vw,64px); }
 .academia-video-texto { display: grid; justify-items: start; gap: 22px; }
 .academia-video-texto h2 { font-size: clamp(2rem,4vw,3.5rem); }
@@ -465,19 +475,19 @@ html.cargando { overflow: hidden; }
 .academia-video-player iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 .academia-video-player p { padding: 12px 16px; font-size: .8rem; line-height: 1.6; }
 @media(max-width:700px) {
- .academia-video { min-height: 100svh; padding: 36px 0 48px; background: linear-gradient(180deg,#07112088,#07112050 45%,#07112077),url("assets/aula-movil-v2.webp") center / cover no-repeat; }
+ .academia-video { min-height: 100svh; padding: 36px 0 48px; background: linear-gradient(180deg,#07112088,#07112050 45%,#07112077),url("/assets/aula-movil-v2.webp") center / cover no-repeat; }
  .academia-video-layout { grid-template-columns: minmax(0,1fr); gap: 100px; }
  .academia-video-texto .btn { width: 100%; min-height: 48px; }
 }
 
 /* Formulario sobre una pista al atardecer. */
 .pista { position: relative; isolation: isolate; overflow: hidden; background: #081522; color: var(--luna); }
-.pista::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 1160px; max-height: 100%; background: linear-gradient(180deg, rgba(8,21,34,.8), rgba(8,21,34,.25) 55%, #081522), url("assets/pista-atardecer.webp") 36% top / auto 1160px no-repeat; }
+.pista::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 1160px; max-height: 100%; background: linear-gradient(180deg, rgba(8,21,34,.8), rgba(8,21,34,.25) 55%, #081522), url("/assets/pista-atardecer.webp") 36% top / auto 1160px no-repeat; }
 .pista-intro .lead, .pista-intro ul { color: #d5dfeb; }
 .form-cabecera { margin-bottom: 26px; padding-bottom: 22px; border-bottom: 1px solid #d8e0ea; }
 .form-cabecera span { font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
 .form-cabecera p { color: var(--tinta-suave); font-size: .9rem; margin-top: 6px; }
-@media (max-width: 600px) { .pista::before { height: 860px; background: linear-gradient(180deg, rgba(8,21,34,.88), rgba(8,21,34,.4) 55%, #081522), url("assets/pista-atardecer-movil.webp") 40% top / auto 860px no-repeat; } .pista .wrap { gap: 130px; } }
+@media (max-width: 600px) { .pista::before { height: 860px; background: linear-gradient(180deg, rgba(8,21,34,.88), rgba(8,21,34,.4) 55%, #081522), url("/assets/pista-atardecer-movil.webp") 40% top / auto 860px no-repeat; } .pista .wrap { gap: 130px; } }
 .pista .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap: clamp(32px, 6vw, 72px); align-items: start; }
 .pista h2 { color: var(--papel); }
 .pista-intro { display: grid; gap: 20px; position: sticky; top: 24px; padding: 28px; border-radius: 18px; border: 1px solid rgba(213,225,239,.2); background: rgba(8,21,34,.78); }
@@ -537,11 +547,11 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
 
 /* Pista al atardecer: conserva el paisaje sin la capa nocturna. */
 .pista { background: #284454; color: #fff; }
-.pista::before { display: block; inset: 0; height: 100%; max-height: none; background: linear-gradient(180deg,rgba(17,40,56,.34),rgba(17,40,56,.46)),url("assets/pista-atardecer.webp") center / cover no-repeat; }
+.pista::before { display: block; inset: 0; height: 100%; max-height: none; background: linear-gradient(180deg,rgba(17,40,56,.34),rgba(17,40,56,.46)),url("/assets/pista-atardecer.webp") center / cover no-repeat; }
 .pista h2 { color: #fff; text-shadow: 0 2px 18px #10253644; }
 .pista-intro .lead { color: #f0f4f8; text-shadow: 0 1px 8px #10253666; }
 .form-card { background: rgba(255,255,255,.95); border-color: rgba(255,255,255,.6); box-shadow: 0 16px 48px #10253633; }
-@media(max-width: 600px) { .pista::before { background: linear-gradient(180deg,rgba(17,40,56,.3),rgba(17,40,56,.48)),url("assets/pista-atardecer-movil.webp") center / cover no-repeat; } }
+@media(max-width: 600px) { .pista::before { background: linear-gradient(180deg,rgba(17,40,56,.3),rgba(17,40,56,.48)),url("/assets/pista-atardecer-movil.webp") center / cover no-repeat; } }
 
 /* Composición de la preinscripción inspirada en la referencia. */
 .pista .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
@@ -673,10 +683,11 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
 .pase-ruta .lbl, .pase-datos .lbl { color: var(--tinta-suave); font-size: .78rem; font-weight: 600; letter-spacing: .03em; }
 .pase-ruta strong { display: block; font-size: 1.35rem; font-stretch: 118%; line-height: 1.15; }
 .pase-ruta .der { text-align: right; }
-.pase-datos { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; padding-top: 18px; border-top: 2px dashed var(--linea-claro); }
-.pase-datos strong { display: block; font-variant-numeric: tabular-nums; }
+.pase-datos { display: grid; grid-template-columns: 1fr; gap: 12px; padding-top: 18px; border-top: 2px dashed var(--linea-claro); }
+.pase-datos strong { display: block; font-variant-numeric: tabular-nums; font-size: 1.15rem; }
 .pase-body > p { color: var(--tinta-suave); }
-@media (max-width: 480px) { .pase-datos { grid-template-columns: 1fr 1fr; } }
+.pase-asesores { display: grid; gap: 10px; }
+.pase-asesores .btn { width: 100%; }
 
 .pase-top > span:last-child { max-width: 62%; font-size: .68rem; overflow-wrap: anywhere; text-align: right; }
 
@@ -713,7 +724,10 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
 .barra-movil.visible { transform: translateY(0); }
 @media (max-width: 760px) {
   .barra-movil { display: flex; }
-  .wa-float { display: none; }
+  /* En móvil el botón flotante de WhatsApp sigue visible. Cuando aparece la
+     barra inferior (que ya trae su propio WhatsApp) se oculta para no duplicarlo. */
+  .wa-float { display: grid; }
+  body:has(.barra-movil.visible) .wa-float { display: none; }
 }
 
 /* Referencia de composición: Cookiebot Swift, barra inferior. Estilos propios de Aerobol. */
@@ -846,25 +860,25 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
   <div class="hero-clouds" aria-hidden="true">
     <div class="hero-clouds-track">
       <picture>
-    <source media="(max-width:700px)" srcset="assets/hero-referencia-movil-fondo-b79e5317.webp">
-    <img src="assets/hero-web-nitido-fondo-0c2f3a42.webp" alt="" width="1672" height="941">
+    <source media="(max-width:700px)" srcset="/assets/hero-referencia-movil-fondo-b79e5317.webp">
+    <img src="/assets/hero-web-nitido-fondo-0c2f3a42.webp" alt="" width="1672" height="941">
       </picture>
       <picture>
-    <source media="(max-width:700px)" srcset="assets/hero-referencia-movil-fondo-b79e5317.webp">
-    <img src="assets/hero-web-nitido-fondo-0c2f3a42.webp" alt="" width="1672" height="941">
+    <source media="(max-width:700px)" srcset="/assets/hero-referencia-movil-fondo-b79e5317.webp">
+    <img src="/assets/hero-web-nitido-fondo-0c2f3a42.webp" alt="" width="1672" height="941">
       </picture>
     </div>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
-  <picture aria-hidden="true"><source media="(max-width:700px)" srcset="assets/hero-referencia-movil-avion-23d1f90a.webp" width="900" height="1600">
-  <img class="hero-plane" src="assets/hero-web-nitido-avion-2726c428.webp" alt="" width="1400" height="467" aria-hidden="true"></picture>
+  <picture aria-hidden="true"><source media="(max-width:700px)" srcset="/assets/hero-referencia-movil-avion-23d1f90a.webp" width="900" height="1600">
+  <img class="hero-plane" src="/assets/hero-web-nitido-avion-2726c428.webp" alt="" width="1400" height="467" aria-hidden="true"></picture>
   <picture aria-hidden="true">
-    <source media="(max-width:700px)" srcset="assets/hero-referencia-movil-estudiantes-fd064fe7.webp" width="900" height="1600">
-    <img fetchpriority="high" decoding="async" class="hero-students" src="assets/hero-misma-escena-web-dd374e71.webp" alt="" width="1672" height="941">
+    <source media="(max-width:700px)" srcset="/assets/hero-referencia-movil-estudiantes-fd064fe7.webp" width="900" height="1600">
+    <img fetchpriority="high" decoding="async" class="hero-students" src="/assets/hero-misma-escena-web-dd374e71.webp" alt="" width="1672" height="941">
   </picture>
   <nav class="nav" aria-label="Principal">
-    <a class="marca" href="#inicio"><img class="logo-oficial" src="assets/hero-aerobol-logo-blanco-opt-6f4e3d85.webp" alt="AeroBol Academy" width="2172" height="724"></a>
-    <a class="btn-claro" href="#vive">Conoce la academia <span aria-hidden="true">↗</span></a>
+    <a class="marca" href="#inicio"><img class="logo-oficial" src="/assets/hero-aerobol-logo-blanco-opt-6f4e3d85.webp" alt="AeroBol Academy" width="2172" height="724"></a>
+    <a class="btn-claro" href="#preinscripcion">Conoce la academia <span aria-hidden="true">↗</span></a>
   </nav>
   <div class="hero-copy">
     <h1 id="hero-titulo">Donde nace tu pasión,<br>despega tu profesión.</h1>
@@ -896,7 +910,7 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
   <section class="band pista" id="preinscripcion" aria-labelledby="form-titulo">
     <div class="wrap">
       <div class="pista-intro">
-        <img class="pista-logo" src="assets/aerobol-blanco.webp" alt="AeroBol Academy" width="200" height="84" loading="lazy">
+        <img class="pista-logo" src="/assets/aerobol-blanco.webp" alt="AeroBol Academy" width="200" height="84" loading="lazy">
         <h2 id="form-titulo">Da el primer paso</h2>
         <p class="lead">Déjanos tus datos y te ayudamos a iniciar tu camino en la aviación.</p>
       </div>
@@ -912,7 +926,7 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
           <p class="boleto-obligatorios"><span aria-hidden="true">*</span> Campos obligatorios</p>
           <div class="form-grid">
             <div class="campo full">
-              <label for="f-nombre">Nombre completo<span class="obligatorio" aria-hidden="true"> *</span></label>
+              <label for="f-nombre">Nombre<span class="obligatorio" aria-hidden="true"> *</span></label>
               <input id="f-nombre" required name="nombre" autocomplete="name" placeholder="Ej. Camila Rojas Suárez">
               <span class="msg" id="e-nombre"></span>
             </div>
@@ -932,49 +946,6 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
               <select id="f-ciudad" required name="ciudad"></select>
               <span class="msg" id="e-ciudad"></span>
             </div>
-
-
-            <fieldset class="campo full">
-              <legend>¿Cuándo te gustaría empezar?<span class="obligatorio" aria-hidden="true"> *</span></legend>
-              <div class="chips" id="g-inicio">
-                <label class="chip"><input type="radio" required name="inicio" value="Lo antes posible"><span>Lo antes posible</span></label>
-                <label class="chip"><input type="radio" name="inicio" value="Gestión 2027"><span>Gestión 2027</span></label>
-                <label class="chip"><input type="radio" name="inicio" value="Solo estoy averiguando"><span>Solo estoy averiguando</span></label>
-              </div>
-              <span class="msg" id="e-inicio"></span>
-            </fieldset>
-
-
-            <fieldset class="campo">
-              <legend>¿Ya saliste bachiller?<span class="obligatorio" aria-hidden="true"> *</span></legend>
-              <div class="chips" id="g-bachiller">
-                <label class="chip"><input type="radio" required name="bachiller" value="Sí"><span>Sí</span></label>
-                <label class="chip"><input type="radio" name="bachiller" value="Este año"><span>Este año</span></label>
-                <label class="chip"><input type="radio" name="bachiller" value="No"><span>No</span></label>
-              </div>
-              <span class="msg" id="e-bachiller"></span>
-            </fieldset>
-            <div class="campo">
-              <label for="f-grado">Grado académico <span class="opc">(opcional)</span></label>
-              <select id="f-grado" name="grado_academico">
-                <option value="">Elige una opción</option>
-                <option>TÍTULO UNIVERSITARIO</option>
-                <option>LICENCIA AERONÁUTICA</option>
-                <option>TÍTULO TECNICO MEDIO</option>
-              </select>
-              <span class="msg" id="e-grado"></span>
-            </div>
-
-
-            <fieldset class="campo full">
-              <legend>¿A qué hora prefieres que te llamemos?<span class="obligatorio" aria-hidden="true"> *</span></legend>
-              <div class="chips" id="g-horario">
-                <label class="chip"><input type="radio" required name="horario" value="Mañana"><span>Mañana</span></label>
-                <label class="chip"><input type="radio" name="horario" value="Tarde"><span>Tarde</span></label>
-                <label class="chip"><input type="radio" name="horario" value="Noche"><span>Noche</span></label>
-              </div>
-              <span class="msg" id="e-horario"></span>
-            </fieldset>
 
 
             <div class="campo full">
@@ -1005,7 +976,7 @@ fieldset.campo { border: 0; margin: 0; padding: 0; }
 <footer class="pie" id="contacto">
   <div class="wrap">
     <div>
-      <a class="marca" href="#" style="color:var(--luna)"><img class="logo-oficial" src="assets/aerobol-color.webp" alt="AeroBol Academy" width="180" height="80"></a>
+      <a class="marca" href="#" style="color:var(--luna)"><img class="logo-oficial" src="/assets/aerobol-color.webp" alt="AeroBol Academy" width="180" height="80"></a>
     </div>
     <div class="pie-datos">
       <h3>Visítanos</h3>
@@ -1118,7 +1089,7 @@ const CONFIG = {
     titulo: "Conócenos",
     texto: "Hay muchas formas de ser parte de la aviación. Descubre la tuya con Aerobol Academy.",
     videoYoutubeId: "", // ID del video promocional de YouTube, sin la URL completa.
-    imagen: "assets/formacion-cessna.webp",         // Portada opcional mientras llega el video, ej. "assets/campana-aerobol.webp".
+    imagen: "/assets/formacion-cessna.webp",         // Portada opcional mientras llega el video, ej. "/assets/campana-aerobol.webp".
     imagenAlt: "Una instructora y un alumno junto a un Cessna 172 de entrenamiento"
   },
 
@@ -1244,9 +1215,6 @@ const CONFIG = {
     nombre: () => $("#f-nombre").value.trim().split(/\s+/).filter(w => /^[\p{L}'.-]{2,}$/u.test(w)).length >= 2 ? "" : "Escribe tu nombre y apellido.",
     tel: () => telValido($("#f-pais").value, $("#f-tel").value) ? "" : "Revisa tu número de WhatsApp, parece incompleto.",
     ciudad: () => $("#f-ciudad").value ? "" : "Elige tu ciudad.",
-    inicio: () => valRadio("inicio") ? "" : "Elige cuándo te gustaría empezar.",
-    bachiller: () => valRadio("bachiller") ? "" : "Cuéntanos si ya saliste bachiller.",
-    horario: () => valRadio("horario") ? "" : "Elige en qué horario te llamamos.",
     privacidad: () => $("#f-privacidad").checked ? "" : "Debes aceptar la política de privacidad para continuar."
   };
   const CAMPO_DE = { "f-nombre": "nombre", "f-tel": "tel", "f-pais": "tel", "f-ciudad": "ciudad", "f-privacidad": "privacidad" };
@@ -1269,10 +1237,6 @@ const CONFIG = {
       nombre: $("#f-nombre").value.trim(),
       whatsapp: pais + " " + $("#f-tel").value.replace(/\D/g, ""),
       ciudad: $("#f-ciudad").value,
-      inicio: valRadio("inicio"),
-      bachiller: valRadio("bachiller"),
-      grado_academico: $("#f-grado").value,
-      horario_contacto: valRadio("horario"),
       privacidad_version: CONFIG.privacidadVersion,
       promo: codigoPromo,
       origen: origen,
@@ -1283,10 +1247,7 @@ const CONFIG = {
   }
 
   function textoWhatsapp(d) {
-    return "Hola Aerobol, quiero preinscribirme.\n" +
-      "Nombre: " + d.nombre + "\nWhatsApp: " + d.whatsapp + "\nCiudad: " + d.ciudad +
-      "\nInicio: " + d.inicio +
-      "\nBachiller: " + d.bachiller + (d.grado_academico ? "\nGrado académico: " + d.grado_academico : "") + "\nMejor horario: " + d.horario_contacto;
+    return CONFIG.mensajeWhatsapp;
   }
 
   form.addEventListener("submit", async e => {
@@ -1347,15 +1308,15 @@ const CONFIG = {
             '<div class="der"><span class="lbl">Destino</span><strong>' + esc(d.carrera || "Aerobol Academy") + "</strong></div>" +
           "</div>" +
           '<div class="pase-datos">' +
-            '<div><span class="lbl">Salida</span><strong>' + esc(d.inicio) + "</strong></div>" +
-            '<div><span class="lbl">Te llamamos</span><strong>' + esc(d.horario_contacto) + "</strong></div>" +
             '<div><span class="lbl">Al número</span><strong>' + esc(d.whatsapp) + "</strong></div>" +
           "</div>" +
-          "<p>Un asesor de Aerobol te llamará en el horario que elegiste." + (whatsappDisponible ? " Si no quieres esperar, escríbenos ahora por WhatsApp." : "") + "</p>" +
-          '<a class="btn" href="' + esc(waLink(textoWhatsapp(d))) + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
+          "<p>Un asesor de Aerobol te contactará muy pronto. Si no quieres esperar, escríbenos ahora por WhatsApp.</p>" +
+          '<div class="pase-asesores">' +
+            '<a class="btn" href="https://wa.me/59163508033?text=' + encodeURIComponent(CONFIG.mensajeWhatsapp) + '" target="_blank" rel="noopener">Contactar asesor Nicolás</a>' +
+            '<a class="btn" href="https://wa.me/59161346596?text=' + encodeURIComponent(CONFIG.mensajeWhatsapp) + '" target="_blank" rel="noopener">Contactar asesor Estefani</a>' +
+          "</div>" +
         "</div>" +
       "</div>";
-    if (!whatsappDisponible) { const enlace = $("#pase .btn"); if (enlace) enlace.remove(); }
     const pase = $("#pase"); pase.focus({ preventScroll: true });
     $("#preinscripcion").scrollIntoView({ behavior: "auto", block: "start" });
   }

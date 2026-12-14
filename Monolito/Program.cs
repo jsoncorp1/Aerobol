@@ -220,7 +220,7 @@ app.Use(async (context, next) =>
 // Debe correr antes de los archivos estáticos para no entrar en bucle con el enrutado.
 app.Use(async (context, next) =>
 {
-    if (context.Request.Path.Value is "/version-2" or "/version-3")
+    if (context.Request.Path.Value is "/version-3")
     {
         context.Response.Redirect(context.Request.Path.Value + "/");
         return;

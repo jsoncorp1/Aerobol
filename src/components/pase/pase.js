@@ -12,15 +12,15 @@
             '<div class="der"><span class="lbl">Destino</span><strong>' + esc(d.carrera || "Aerobol Academy") + "</strong></div>" +
           "</div>" +
           '<div class="pase-datos">' +
-            '<div><span class="lbl">Salida</span><strong>' + esc(d.inicio) + "</strong></div>" +
-            '<div><span class="lbl">Te llamamos</span><strong>' + esc(d.horario_contacto) + "</strong></div>" +
             '<div><span class="lbl">Al número</span><strong>' + esc(d.whatsapp) + "</strong></div>" +
           "</div>" +
-          "<p>Un asesor de Aerobol te llamará en el horario que elegiste." + (whatsappDisponible ? " Si no quieres esperar, escríbenos ahora por WhatsApp." : "") + "</p>" +
-          '<a class="btn" href="' + esc(waLink(textoWhatsapp(d))) + '" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
+          "<p>Un asesor de Aerobol te contactará muy pronto. Si no quieres esperar, escríbenos ahora por WhatsApp.</p>" +
+          '<div class="pase-asesores">' +
+            '<a class="btn" href="https://wa.me/59163508033?text=' + encodeURIComponent(CONFIG.mensajeWhatsapp) + '" target="_blank" rel="noopener">Contactar asesor Nicolás</a>' +
+            '<a class="btn" href="https://wa.me/59161346596?text=' + encodeURIComponent(CONFIG.mensajeWhatsapp) + '" target="_blank" rel="noopener">Contactar asesor Estefani</a>' +
+          "</div>" +
         "</div>" +
       "</div>";
-    if (!whatsappDisponible) { const enlace = $("#pase .btn"); if (enlace) enlace.remove(); }
     const pase = $("#pase"); pase.focus({ preventScroll: true });
     $("#preinscripcion").scrollIntoView({ behavior: "auto", block: "start" });
   }
